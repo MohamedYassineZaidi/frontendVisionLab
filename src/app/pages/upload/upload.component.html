@@ -1,0 +1,64 @@
+<div class="page-wrapper">
+  <div class="upload-card">
+    <div class="upload-header">
+      <h1>Image Analysis</h1>
+      <p>Upload an image to analyze it with the AI model.</p>
+    </div>
+
+    <div class="upload-body">
+      <label class="file-drop">
+        <input
+          type="file"
+          accept="image/*"
+          (change)="onFileSelected($event)"
+          hidden
+        />
+        <div class="file-drop-inner">
+          <div class="file-icon">📁</div>
+          <div class="file-text">
+            <strong *ngIf="!selectedFile">Click to choose a file</strong>
+            <strong *ngIf="selectedFile">{{ selectedFile.name }}</strong>
+            <span>Supported formats: JPG, PNG, JPEG</span>
+          </div>
+        </div>
+      </label>
+
+      <button
+        class="primary-btn full"
+        (click)="uploadImage()"
+        [disabled]="!selectedFile || loading"
+      >
+        <span *ngIf="!loading">Upload & Analyze</span>
+        <span *ngIf="loading">Analyzing...</span>
+      </button>
+
+      <p class="error-msg" *ngIf="error">
+        {{ error }}
+      </p>
+
+      <!-- ✅ SIMPLE PREVIEW USING STRING URL -->
+      <div class="preview" *ngIf="previewUrl">
+        <h3>Preview</h3>
+        <img [src]="previewUrl" alt="Preview" />
+      </div>
+
+      <div class="results" *ngIf="result">
+        <h3>Results</h3>
+        <ul>
+          <li *ngFor="let item of result.analysis">
+            <div class="result-label">{{ item.label }}</div>
+            <div class="result-bar">
+              <div
+                class="result-bar-fill"
+                [style.width.%]="item.probability * 100"
+              ></div>
+            </div>
+            <div class="result-percent">
+              {{ item.probability * 100 | number: '1.2-2' }}%
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>

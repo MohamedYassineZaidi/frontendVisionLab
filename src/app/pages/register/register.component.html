@@ -1,0 +1,58 @@
+<div class="page-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Create account</h1>
+      <p>Sign up to start using the app</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Choose a username"
+        />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Choose a strong password"
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="primary-btn"
+        [disabled]="registerForm.invalid || loading"
+      >
+        <span *ngIf="!loading">Create account</span>
+        <span *ngIf="loading">Creating...</span>
+      </button>
+
+      <p class="error-msg" *ngIf="errorMsg">
+        {{ errorMsg }}
+      </p>
+
+      <p class="muted">
+        Already have an account?
+        <a routerLink="/login">Sign in</a>
+      </p>
+    </form>
+  </div>
+</div>

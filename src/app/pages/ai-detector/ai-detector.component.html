@@ -1,0 +1,67 @@
+<div class="page-wrapper">
+  <div class="upload-card">
+    <div class="upload-header">
+      <h1>AI Image Detector</h1>
+      <p>Check if the uploaded image is AI-generated.</p>
+    </div>
+
+    <div class="upload-body">
+      
+      <!-- FILE SELECTOR -->
+      <label class="file-drop">
+        <input
+          type="file"
+          accept="image/*"
+          (change)="onFileSelected($event)"
+          hidden
+        />
+        <div class="file-drop-inner">
+          <div class="file-icon">🖼️</div>
+          <div class="file-text">
+            <strong *ngIf="!selectedFile">Click to choose an image</strong>
+            <strong *ngIf="selectedFile">{{ selectedFile.name }}</strong>
+            <span>Supported formats: JPG, PNG, JPEG</span>
+          </div>
+        </div>
+      </label>
+
+      <!-- SUBMIT BUTTON -->
+      <button
+        class="primary-btn full"
+        (click)="detectAI()"
+        [disabled]="!selectedFile || loading"
+      >
+        <span *ngIf="!loading">Detect AI</span>
+        <span *ngIf="loading">Detecting...</span>
+      </button>
+
+      <p class="error-msg" *ngIf="error">{{ error }}</p>
+
+      <!-- IMAGE PREVIEW -->
+      <div class="preview" *ngIf="previewUrl">
+        <h3>Preview</h3>
+        <img [src]="previewUrl" alt="Preview" />
+      </div>
+
+      <!-- RESULTS -->
+      <div class="results" *ngIf="result">
+        <h3>Detection Result</h3>
+
+        <div class="ai-result">
+          <span
+            class="tag"
+            [class.ai]="result.result === 'AI'"
+            [class.real]="result.result !== 'AI'"
+          >
+            {{ result.result }}
+          </span>
+
+          <p class="confidence">
+            Confidence:
+            <b>{{ result.probability * 100 | number: '1.2-2' }}%</b>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,48 @@
+<div class="page-wrapper">
+  <div class="auth-card">
+    <div class="auth-header">
+      <h1>Welcome back</h1>
+      <p>Please sign in to continue</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Enter your username"
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Enter your password"
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="primary-btn"
+        [disabled]="loginForm.invalid || loading"
+      >
+        <span *ngIf="!loading">Sign in</span>
+        <span *ngIf="loading">Signing in...</span>
+      </button>
+
+      <p class="error-msg" *ngIf="errorMsg">
+        {{ errorMsg }}
+      </p>
+
+      <p class="muted">
+        Don’t have an account?
+        <a routerLink="/register">Create one</a>
+      </p>
+    </form>
+  </div>
+</div>

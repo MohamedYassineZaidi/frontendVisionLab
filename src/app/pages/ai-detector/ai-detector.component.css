@@ -1,0 +1,92 @@
+.page-wrapper {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.upload-card {
+  width: 420px;
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.upload-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.file-drop {
+  display: block;
+  border: 2px dashed #c2c2c2;
+  border-radius: 12px;
+  padding: 24px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.file-drop:hover {
+  border-color: #6366f1;
+}
+
+.file-drop-inner {
+  text-align: center;
+}
+
+.file-icon {
+  font-size: 40px;
+}
+
+.primary-btn {
+  width: 100%;
+  background: #6366f1;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: none;
+  font-size: 16px;
+}
+
+.primary-btn:disabled {
+  background: #a5a5a5;
+  cursor: not-allowed;
+}
+
+.error-msg {
+  color: #e11d48;
+  margin-top: 10px;
+}
+
+.preview img {
+  width: 100%;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.ai-result {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.tag {
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 10px;
+  display: inline-block;
+}
+
+.tag.ai {
+  background: #dc2626; /* red */
+}
+
+.tag.real {
+  background: #16a34a; /* green */
+}
+
+.confidence {
+  margin-top: 6px;
+  font-size: 16px;
+}
